@@ -1,5 +1,5 @@
 #include <iostream>
-#include <map>
+#include <unordered_map>
 using namespace std;
 int main()
 {
@@ -8,7 +8,7 @@ int main()
     cout.tie(nullptr);
     long long N;
     cin>>N;
-    map<long long,int> mp;
+    unordered_map<long long,int> mp;
     for(int i = 0; i<N; i++){
         int a;
         cin>>a;
@@ -19,8 +19,9 @@ int main()
     for(int i = 0; i<M; i++){
         int a;
         cin>>a;
-        if(mp.find(a) != mp.end()){
-            cout<<mp[a]<<" ";
+        auto it = mp.find(a);
+        if(it != mp.end()){
+            cout<<it->second<<" ";
         }else cout<<0<<" ";
     }
 }
